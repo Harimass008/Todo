@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TaskFlow — To-Do App</title>
+  <link rel="stylesheet" href="index.css">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <header>
+    <div class="tag">✦ Personal Productivity</div>
+    <h1>Task<span>Flow</span></h1>
+    <p class="subtitle">Simple. Focused. Get things done.</p>
+  </header>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num" id="stat-total">0</div>
+      <div class="stat-label">Total</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num danger" id="stat-pending">0</div>
+      <div class="stat-label">Pending</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num accent" id="stat-done">0</div>
+      <div class="stat-label">Done</div>
+    </div>
+  </div>
+
+  <!-- Input -->
+  <div class="input-area">
+    <div class="input-wrap">
+      <input type="text" id="task-input" placeholder="Add a new task…" maxlength="120" autocomplete="off"/>
+    </div>
+    <select class="priority-select" id="priority-select">
+      <option value="low">🔵 Low</option>
+      <option value="med" selected>🟡 Med</option>
+      <option value="high">🔴 High</option>
+    </select>
+    <button class="add-btn" id="add-btn" title="Add Task">+</button>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="active">Active</button>
+    <button class="filter-btn" data-filter="done">Completed</button>
+    <button class="filter-btn" data-filter="high">🔴 High</button>
+  </div>
+
+  <!-- Task list -->
+  <div id="task-list"></div>
+
+  <!-- Empty state -->
+  <div class="empty" id="empty-state">
+    <div class="empty-icon">📋</div>
+    <p>No tasks here yet.<br/>Add something to get started!</p>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="bottom-bar" id="bottom-bar">
+    <button class="clear-btn" id="clear-done">Clear completed</button>
+    <div class="progress-wrap">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+      <span class="progress-label" id="progress-label">0%</span>
+    </div>
+  </div>
+
+</div>
+</body>
+<script src="index.js"></script>
+</html>
